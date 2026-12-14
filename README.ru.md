@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/branding/dsh-banner-en.webp" alt="DSH Archive Manager" width="100%">
+  <img src="assets/branding/dsh-banner.svg" alt="DSH Clean Sessions" width="100%">
 </p>
 
 <div align="center">
 
-  # DSH Archive Manager
+  # DSH Clean Sessions
 
   **Безопасное управление архивированными сессиями в DeepSeek Harness**
 
@@ -13,15 +13,12 @@
   [История изменений](CHANGELOG.md) · [Apache-2.0](LICENSE)
 
   [![Лицензия: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-  [![npm package](https://img.shields.io/npm/v/%40michengai%2Fdsh-archive-manager.svg?label=npm%20package)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![npm downloads](https://img.shields.io/npm/dt/%40michengai%2Fdsh-archive-manager.svg?label=npm%20downloads)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![DSH Web Plugin](https://img.shields.io/badge/DSH%20Web-Plugin-0f766e.svg)](https://github.com/MichengAI/dsh-archive-manager)
-  [![DSH supported through 0.2.3-alpha.3](https://img.shields.io/badge/DSH-up%20to%200.2.3--alpha.3-2563eb.svg)](#установка)
+  ![DSH 0.3.x](https://img.shields.io/badge/DSH-0.3.x-2563eb.svg)
 </div>
 
-> DSH Archive Manager — это поддерживаемый сообществом плагин для DeepSeek Harness (DSH), а не официальный продукт DeepSeek AI.
+> DSH Clean Sessions — это поддерживаемый сообществом плагин для DeepSeek Harness (DSH), а не официальный продукт DeepSeek AI.
 
-Этот документ описывает выпуск **1.4.1**. Историю изменений смотрите в [CHANGELOG.md](CHANGELOG.md).
+Этот документ описывает выпуск **1.6.0**. Историю изменений смотрите в [CHANGELOG.md](CHANGELOG.md).
 
 ## Что умеет плагин
 
@@ -65,8 +62,7 @@
 
 Требуется рабочая среда DeepSeek Harness. В примерах ниже используется профиль `web`; подставьте свой.
 
-- **Совместимость с хостом**: Ветка DeepSeek Harness `0.2.x` (`>=0.2.2-rc.1 <0.3.0-0`), проверено на `0.2.2-rc.1`–`0.2.2-rc.5`, `0.2.3-alpha.2` и `0.2.3-alpha.3`.
-- Хосты старше `0.2.2-rc.1` больше не поддерживаются, а несовместимые обновления `0.3.0` блокируются проверкой версии. Пользователям хостов с `0.2.0-rc.1` по `0.2.1-rc.5` следует оставаться на `1.3.7`; для `0.1.x` установите версию `1.0.20`.
+- **Совместимость с хостом**: Ветка DeepSeek Harness `0.3.x` (`>=0.3.0-rc.1 <0.4.0-0`), проверено на `0.3.0-rc.1`.
 - **Обратный прокси**: Поддерживается работа за обратным прокси с префиксом пути (например, `/app/dsh/`).
 
 ### Попросите агента установить (рекомендуется)
@@ -74,7 +70,7 @@
 Отправьте эту команду агенту с доступом к терминалу:
 
 ```text
-Установи последнюю версию @michengai/dsh-archive-manager в мой профиль DSH web через официальный npm-реестр, проверь активацию и объясни, как перезагрузить.
+Please install github:liuziddd/dsh-clean-sessions into my DSH web profile, verify activation, and explain how to reload.
 ```
 
 ### Установка вручную и обновление
@@ -83,14 +79,14 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-dsh plugin --profile web add @michengai/dsh-archive-manager@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web add github:liuziddd/dsh-clean-sessions
 ```
 
 Перезапустите DSH Web, жёстко обновите страницу в браузере (`Ctrl+Shift+R`) и откройте **Настройки → Архив сессий**. Для обновления повторите команду установки.
 
 ## Настройки плагина
 
-Откройте **Боковая панель → Плагины → `Archive Manager`**, чтобы настроить:
+Откройте **Боковая панель → Плагины → `Clean Sessions`**, чтобы настроить:
 
 - **Расположение пункта (`entryLocation`)**
   - **Оба места (`both`)**: Показывает значок на левой боковой панели и сохраняет пункт в **Настройки → Архив сессий**.
@@ -143,48 +139,9 @@ dsh --profile web --dump-config
 
 ### Можно ли использовать с Codex UI или другими плагинами архивации?
 
-Да. Плагин совместим с [Codex UI](https://github.com/MichengAI/dsh-codex-ui), а при установке других плагинов архивации каждый независимо отображает свой пункт в Настройках.
+Да. Плагин совместим с Codex UI, а при установке других плагинов архивации каждый независимо отображает свой пункт в Настройках.
 
-По другим вопросам создайте [issue](https://github.com/MichengAI/dsh-archive-manager/issues), указав версии DSH и плагина, шаги воспроизведения и текст ошибки.
-
-## Установка из исходников
-
-<details>
-<summary>Развернуть для разработки или тестирования неопубликованных изменений</summary>
-
-```powershell
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$OutputEncoding = [System.Text.Encoding]::UTF8
-
-git clone https://github.com/MichengAI/dsh-archive-manager.git
-Set-Location .\dsh-archive-manager
-pnpm install --frozen-lockfile
-pnpm build
-dsh plugin --profile web add .
-```
-
-Перезапустите DSH Web и обновите страницу в браузере. После изменения [src](src) запустите `pnpm build` перед коммитом (проверки: `pnpm typecheck`, `pnpm test`, `pnpm verify`).
-
-</details>
-
-## Экосистема продуктов DSH
-
-Для настольного рабочего стола скачайте [DSH Codex Desktop](https://github.com/MichengAI/dsh-codex-desktop/releases). Существующие установки [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) могут добавлять плагины по мере необходимости, следуя README каждого проекта. Ниже перечислены 11 собственных плагинов; уточняйте, что входит в конкретную версию, по соответствующим примечаниям к релизу и встроенному каталогу.
-
-| Плагин | Что умеет |
-| --- | --- |
-| [Codex UI](https://github.com/MichengAI/dsh-codex-ui) | Организовывать проекты и беседы, искать задачи, перемещаться по ходам чата |
-| [Agency Agents](https://github.com/MichengAI/dsh-agency-agents) | Выбирать и вызывать специалистов для задачи |
-| [Skills Manager](https://github.com/MichengAI/dsh-skills-manager) | Находить, включать, создавать и импортировать локальные навыки |
-| [Archive Manager](https://github.com/MichengAI/dsh-archive-manager) | Искать, восстанавливать или очищать архивированные беседы |
-| [IM Connect](https://github.com/MichengAI/dsh-im-connect) | Отправлять задачи и получать ответы через мессенджеры |
-| [Automation](https://github.com/MichengAI/dsh-automation) | Планировать задачи и просматривать каждый запуск |
-| [BTW](https://github.com/MichengAI/dsh-btw) | Задавать побочные вопросы, не прерывая основную задачу |
-| [Simplify](https://github.com/MichengAI/dsh-simplify) | Использовать `/simplify` для улучшения кода в ваших Git-изменениях |
-| [PUA](https://github.com/MichengAI/dsh-pua) | Направлять агента пробовать новые подходы после неудач, выяснять причины и проверять результат до завершения |
-| [Code Review](https://github.com/MichengAI/dsh-code-review) | Использовать `/review` для независимого код-ревью агентом и получать отчёт в текущей беседе |
-| [Codex Pet](https://github.com/MichengAI/dsh-codex-pet) | Просматривать уведомления бесед и отвечать на одобрения инструментов и вопросы через настольного питомца |
-
+По другим вопросам создайте [issue](https://github.com/liuziddd/dsh-clean-sessions/issues), указав версии DSH и плагина, шаги воспроизведения и текст ошибки.
 
 ## Лицензия
 

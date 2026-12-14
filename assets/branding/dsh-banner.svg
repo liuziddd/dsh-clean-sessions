@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+  <rect width="1200" height="260" fill="#0f1110"/>
+  <g stroke="#d6ff3f" stroke-width="1" opacity="0.25">
+    <path d="M0 210 C 220 150, 360 250, 600 190 S 980 170, 1200 210" fill="none"/>
+    <path d="M0 80 C 250 130, 420 30, 650 90 S 1000 120, 1200 60" fill="none"/>
+  </g>
+  <text x="64" y="128" fill="#f4f4ef" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="700">Clean Sessions</text>
+  <text x="68" y="180" fill="#d6ff3f" font-family="Segoe UI, Arial, sans-serif" font-size="24" letter-spacing="6">ARCHIVE · RESTORE · CLEAN</text>
+  <text x="1120" y="230" text-anchor="end" fill="#8a8f86" font-family="Segoe UI, Arial, sans-serif" font-size="20">DeepSeek Harness Plugin</text>
+</svg>

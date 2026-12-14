@@ -1,7 +1,7 @@
 {
   "name": "dsh-clean-sessions",
-  "version": "1.5.4-dsh0.3.0",
-  "description": "会话归档与彻底删除（本地定制版）：设置页管理归档会话，删除时一并清理子代理、回溯快照、附件与已读记录。",
+  "version": "1.6.0",
+  "description": "会话归档与彻底删除插件：设置页管理归档会话，删除时一并清理子代理、回溯快照、附件与已读记录。",
   "type": "module",
   "packageManager": "pnpm@11.22.0",
   "engines": {
@@ -113,7 +113,7 @@
     "zustand": "4.4.7"
   },
   "license": "Apache-2.0",
-  "author": "MichengAI",
+  "author": "liuziddd",
   "dsh": {
     "manifestVersion": 1,
     "bundle": {

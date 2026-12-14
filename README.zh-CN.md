@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/branding/dsh-banner.webp" alt="DSH Archive Manager" width="100%">
+  <img src="assets/branding/dsh-banner.svg" alt="DSH Clean Sessions" width="100%">
 </p>
 
 <div align="center">
 
-# DSH Archive Manager
+# DSH Clean Sessions
 
   **在 DeepSeek Harness 中安全管理已归档会话**
 
@@ -13,15 +13,12 @@
   [更新日志](CHANGELOG.zh-CN.md) · [Apache-2.0](LICENSE)
 
   [![许可证：Apache-2.0](https://img.shields.io/badge/许可证-Apache--2.0-blue.svg)](LICENSE)
-  [![npm package](https://img.shields.io/npm/v/%40michengai%2Fdsh-archive-manager.svg?label=npm%20package)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![npm 下载量](https://img.shields.io/npm/dt/%40michengai%2Fdsh-archive-manager.svg?label=npm%20%E4%B8%8B%E8%BD%BD%E9%87%8F)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![DSH Web Plugin](https://img.shields.io/badge/DSH%20Web-Plugin-0f766e.svg)](https://github.com/MichengAI/dsh-archive-manager)
-  [![DSH 支持至 0.2.3-alpha.3](https://img.shields.io/badge/DSH-%E6%94%AF%E6%8C%81%E8%87%B3%200.2.3--alpha.3-2563eb.svg)](#安装)
+  ![DSH 0.3.x](https://img.shields.io/badge/DSH-0.3.x-2563eb.svg)
 </div>
 
-> DSH Archive Manager 是社区维护的 DeepSeek Harness（DSH）插件，并非 DeepSeek AI 官方产品。
+> DSH Clean Sessions 是社区维护的 DeepSeek Harness（DSH）插件，并非 DeepSeek AI 官方产品。
 
-本文描述 **1.4.1**。已发布变更见[更新日志](CHANGELOG.zh-CN.md)。
+本文描述 **1.6.0**。已发布变更见[更新日志](CHANGELOG.zh-CN.md)。
 
 ## 功能概览
 
@@ -65,8 +62,7 @@
 
 需要已安装并能正常运行 DeepSeek Harness。以下命令使用 `web` profile，请按实际环境替换。
 
-- **宿主支持范围**：DeepSeek Harness `0.2.x` 系列（`>=0.2.2-rc.1 <0.3.0-0`），已验证覆盖 `0.2.2-rc.1`～`0.2.2-rc.5`、`0.2.3-alpha.2`、`0.2.3-alpha.3`。
-- `0.2.2-rc.1` 之前的早期宿主不再支持，`0.3.0` 破坏性更新将由版本门自动拦截；宿主为 `0.2.0-rc.1`～`0.2.1-rc.5` 的用户请留在 `1.3.7`，仍在使用 `0.1.x` 的用户请安装插件 `1.0.20`。
+- **宿主支持范围**：DeepSeek Harness `0.3.x` 系列（`>=0.3.0-rc.1 <0.4.0-0`），已验证覆盖 `0.3.0-rc.1`。
 - **反向代理部署**：支持部署在带路径前缀的反向代理后（如 `/app/dsh/`）。
 
 ### 让 Agent 帮你安装（推荐）
@@ -74,7 +70,7 @@
 把这段话发给能够操作本机终端的 Agent：
 
 ```text
-请把 @michengai/dsh-archive-manager 最新版安装到我的 DSH web profile，使用官方 npm 源，安装后确认生效并告诉我如何重新加载。
+请把 github:liuziddd/dsh-clean-sessions 安装到我的 DSH web profile，安装后确认生效并告诉我如何重新加载。
 ```
 
 ### 手动安装与更新
@@ -83,14 +79,14 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-dsh plugin --profile web add @michengai/dsh-archive-manager@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web add github:liuziddd/dsh-clean-sessions
 ```
 
 安装后重启 DSH Web，并硬刷新浏览器（`Ctrl+Shift+R`），打开「设置 → 归档会话」即可使用。更新时重新执行安装命令即可。
 
 ## 插件配置
 
-打开 **主界面侧边栏「插件」→ 点击 `Archive Manager` 详情页**，可调整以下选项：
+打开 **主界面侧边栏「插件」→ 点击 `Clean Sessions` 详情页**，可调整以下选项：
 
 - **入口展示位置 (`entryLocation`)**
   - **两边显示 (`both`)**：在左侧主导航栏和「设置 → 归档会话」同时显示入口。
@@ -143,48 +139,9 @@ dsh --profile web --dump-config
 
 ### 可以和 Codex UI 或其他归档插件一起使用吗？
 
-可以。插件与 [Codex UI](https://github.com/MichengAI/dsh-codex-ui) 完全兼容；若同时安装了其他归档插件，各自在设置中独立显示入口，互不影响。
+可以。插件与 Codex UI 完全兼容；若同时安装了其他归档插件，各自在设置中独立显示入口，互不影响。
 
-遇到其他问题，请提交 [Issue](https://github.com/MichengAI/dsh-archive-manager/issues)，附上 DSH 与插件版本、复现步骤和错误信息。
-
-## 从源码安装
-
-<details>
-<summary>开发或测试未发布改动时展开</summary>
-
-```powershell
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$OutputEncoding = [System.Text.Encoding]::UTF8
-
-git clone https://github.com/MichengAI/dsh-archive-manager.git
-Set-Location .\dsh-archive-manager
-pnpm install --frozen-lockfile
-pnpm build
-dsh plugin --profile web add .
-```
-
-完成后重启 DSH Web 并硬刷新浏览器。修改 [src](src) 源码后，提交前请先运行 `pnpm build`（常用校验：`pnpm typecheck`、`pnpm test`、`pnpm verify`）。
-
-</details>
-
-## DSH 产品生态
-
-想使用桌面工作台，可下载 [DSH Codex Desktop](https://github.com/MichengAI/dsh-codex-desktop/releases)；已有 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 环境，可按各项目 README 按需安装。以下列出 11 个自研插件；桌面端实际随附范围以对应版本的发行说明和内置清单为准。
-
-| 插件 | 你可以用它做什么 |
-| --- | --- |
-| [Codex UI](https://github.com/MichengAI/dsh-codex-ui) | 整理项目与会话、搜索任务、跳转对话轮次 |
-| [Agency Agents](https://github.com/MichengAI/dsh-agency-agents) | 按任务选择并召唤专业角色 |
-| [Skills Manager](https://github.com/MichengAI/dsh-skills-manager) | 统一查找、启停、创建和导入本机技能 |
-| [Archive Manager](https://github.com/MichengAI/dsh-archive-manager) | 搜索、恢复或清理已归档会话 |
-| [IM Connect](https://github.com/MichengAI/dsh-im-connect) | 从消息平台下任务、收回复 |
-| [Automation](https://github.com/MichengAI/dsh-automation) | 按计划执行任务，查看每次运行的结果 |
-| [BTW](https://github.com/MichengAI/dsh-btw) | 在当前上下文中临时旁问，不打断主任务 |
-| [Simplify](https://github.com/MichengAI/dsh-simplify) | 用 `/simplify` 整理 Git 改动范围内的代码 |
-| [PUA](https://github.com/MichengAI/dsh-pua) | 引导 Agent 在失败时换方法、查原因，并在完成前验证结果 |
-| [Code Review](https://github.com/MichengAI/dsh-code-review) | 用 `/review` 发起独立 Agent 代码审查，在当前会话接收报告 |
-| [Codex Pet](https://github.com/MichengAI/dsh-codex-pet) | 通过桌面宠物查看会话提醒、处理工具审批和问题回答 |
-
+遇到其他问题，请提交 [Issue](https://github.com/liuziddd/dsh-clean-sessions/issues)，附上 DSH 与插件版本、复现步骤和错误信息。
 
 ## 许可证
 

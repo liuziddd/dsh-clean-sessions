@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/branding/dsh-banner-en.webp" alt="DSH Archive Manager" width="100%">
+  <img src="assets/branding/dsh-banner.svg" alt="DSH Clean Sessions" width="100%">
 </p>
 
 <div align="center">
 
-  # DSH Archive Manager
+  # DSH Clean Sessions
 
   **Gestion sécurisée des sessions archivées dans DeepSeek Harness**
 
@@ -13,15 +13,12 @@
   [Journal des modifications](CHANGELOG.md) · [Apache-2.0](LICENSE)
 
   [![Licence : Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-  [![Paquet npm](https://img.shields.io/npm/v/%40michengai%2Fdsh-archive-manager.svg?label=npm%20package)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![Téléchargements npm](https://img.shields.io/npm/dt/%40michengai%2Fdsh-archive-manager.svg?label=npm%20downloads)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![DSH Web Plugin](https://img.shields.io/badge/DSH%20Web-Plugin-0f766e.svg)](https://github.com/MichengAI/dsh-archive-manager)
-  [![Compatible DSH jusqu'à 0.2.3-alpha.3](https://img.shields.io/badge/DSH-up%20to%200.2.3--alpha.3-2563eb.svg)](#installation)
+  ![DSH 0.3.x](https://img.shields.io/badge/DSH-0.3.x-2563eb.svg)
 </div>
 
-> DSH Archive Manager est un plugin maintenu par la communauté pour DeepSeek Harness (DSH), et n'est pas un produit officiel de DeepSeek AI.
+> DSH Clean Sessions est un plugin maintenu par la communauté pour DeepSeek Harness (DSH), et n'est pas un produit officiel de DeepSeek AI.
 
-Ce document décrit la version **1.4.1**. Consultez le [journal des modifications](CHANGELOG.md) pour les versions publiées.
+Ce document décrit la version **1.6.0**. Consultez le [journal des modifications](CHANGELOG.md) pour les versions publiées.
 
 ## Vue d'ensemble
 
@@ -65,8 +62,7 @@ Faites un clic droit sur une ligne d'espace de travail ou de session dans la bar
 
 Un environnement DeepSeek Harness opérationnel est requis. Les exemples utilisent le profil `web` ; adaptez selon votre configuration.
 
-- **Compatibilité hôte** : Série DeepSeek Harness `0.2.x` (`>=0.2.2-rc.1 <0.3.0-0`), validée de `0.2.2-rc.1` à `0.2.2-rc.5`, `0.2.3-alpha.2` et `0.2.3-alpha.3`.
-- Les versions antérieures à `0.2.2-rc.1` ne sont plus prises en charge, et la génération `0.3.0` est bloquée par le contrôle de version. Les utilisateurs d'hôtes de `0.2.0-rc.1` à `0.2.1-rc.5` doivent rester sur la version `1.3.7` ; ceux sur `0.1.x` doivent installer la version `1.0.20`.
+- **Compatibilité hôte** : Série DeepSeek Harness `0.3.x` (`>=0.3.0-rc.1 <0.4.0-0`), validée sur `0.3.0-rc.1`.
 - **Support proxy inverse** : Fonctionne derrière un proxy inverse avec préfixe de chemin (ex. `/app/dsh/`).
 
 ### Demander à un agent d'installer (recommandé)
@@ -74,7 +70,7 @@ Un environnement DeepSeek Harness opérationnel est requis. Les exemples utilise
 Envoyez cette instruction à un agent disposant d'un accès terminal :
 
 ```text
-Installez la dernière version de @michengai/dsh-archive-manager dans mon profil web DSH depuis le registre officiel npm, vérifiez l'activation et expliquez comment recharger.
+Please install github:liuziddd/dsh-clean-sessions into my DSH web profile, verify activation, and explain how to reload.
 ```
 
 ### Installation manuelle et mise à jour
@@ -83,14 +79,14 @@ Installez la dernière version de @michengai/dsh-archive-manager dans mon profil
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-dsh plugin --profile web add @michengai/dsh-archive-manager@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web add github:liuziddd/dsh-clean-sessions
 ```
 
 Redémarrez DSH Web puis forcez le rechargement du navigateur (`Ctrl+Shift+R`), et ouvrez **Paramètres → Sessions archivées**. Pour mettre à jour, relancez simplement la commande d'installation.
 
 ## Configuration du plugin
 
-Ouvrez **Barre latérale → Plugins → `Archive Manager`** pour configurer :
+Ouvrez **Barre latérale → Plugins → `Clean Sessions`** pour configurer :
 
 - **Emplacement de l'accès (`entryLocation`)**
   - **Les deux (`both`)** : Affiche l'icône dans la barre latérale gauche et conserve **Paramètres → Sessions archivées**.
@@ -143,47 +139,9 @@ L'archivage met une conversation de côté afin de pouvoir la restaurer à tout 
 
 ### Est-ce compatible avec Codex UI ou d'autres plugins d'archivage ?
 
-Oui. Le plugin fonctionne avec [Codex UI](https://github.com/MichengAI/dsh-codex-ui), et si d'autres plugins d'archivage sont installés, chacun affiche son entrée de paramètres indépendamment.
+Oui. Le plugin fonctionne avec Codex UI, et si d'autres plugins d'archivage sont installés, chacun affiche son entrée de paramètres indépendamment.
 
-Pour tout autre problème, ouvrez un [issue](https://github.com/MichengAI/dsh-archive-manager/issues) avec les versions de DSH et du plugin, les étapes de reproduction et les détails d'erreur.
-
-## Installation depuis les sources
-
-<details>
-<summary>Déplier pour le développement ou tester des modifications non publiées</summary>
-
-```powershell
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$OutputEncoding = [System.Text.Encoding]::UTF8
-
-git clone https://github.com/MichengAI/dsh-archive-manager.git
-Set-Location .\dsh-archive-manager
-pnpm install --frozen-lockfile
-pnpm build
-dsh plugin --profile web add .
-```
-
-Redémarrez DSH Web et rechargez la page. Après modification de [src](src), exécutez `pnpm build` avant de commiter (vérifications : `pnpm typecheck`, `pnpm test`, `pnpm verify`).
-
-</details>
-
-## Écosystème de produits DSH
-
-Pour un poste de travail complet, téléchargez [DSH Codex Desktop](https://github.com/MichengAI/dsh-codex-desktop/releases). Pour [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), ajoutez les plugins selon vos besoins :
-
-| Plugin | Capacités principales |
-| --- | --- |
-| [Codex UI](https://github.com/MichengAI/dsh-codex-ui) | Organisation des projets, recherche de tâches et navigation dans les messages |
-| [Agency Agents](https://github.com/MichengAI/dsh-agency-agents) | Sélection et invocation d'agents spécialistes |
-| [Skills Manager](https://github.com/MichengAI/dsh-skills-manager) | Recherche, activation, création et importation de compétences locales |
-| [Archive Manager](https://github.com/MichengAI/dsh-archive-manager) | Recherche, restauration et nettoyage physique des discussions archivées |
-| [IM Connect](https://github.com/MichengAI/dsh-im-connect) | Envoi de tâches et réception de réponses via vos messageries préférées |
-| [Automation](https://github.com/MichengAI/dsh-automation) | Planification de tâches récurrentes et suivi des exécutions |
-| [BTW](https://github.com/MichengAI/dsh-btw) | Questions annexes sans interrompre la tâche principale |
-| [Simplify](https://github.com/MichengAI/dsh-simplify) | Utilisation de `/simplify` pour perfectionner le code modifié dans Git |
-| [PUA](https://github.com/MichengAI/dsh-pua) | Incitation de l'agent à persévérer et vérifier ses résultats avant de conclure |
-| [Code Review](https://github.com/MichengAI/dsh-code-review) | Revue de code indépendante avec `/review` directement dans la discussion |
-| [Codex Pet](https://github.com/MichengAI/dsh-codex-pet) | Notifications et approbations d'outils via un compagnon de bureau |
+Pour tout autre problème, ouvrez un [issue](https://github.com/liuziddd/dsh-clean-sessions/issues) avec les versions de DSH et du plugin, les étapes de reproduction et les détails d'erreur.
 
 ## Licence
 

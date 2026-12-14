@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/branding/dsh-banner-en.webp" alt="DSH Archive Manager" width="100%">
+  <img src="assets/branding/dsh-banner.svg" alt="DSH Clean Sessions" width="100%">
 </p>
 
 <div align="center">
 
-  # DSH Archive Manager
+  # DSH Clean Sessions
 
   **DeepSeek Harness でアーカイブされたセッションを安全に管理**
 
@@ -13,15 +13,12 @@
   [更新履歴](CHANGELOG.md) · [Apache-2.0](LICENSE)
 
   [![ライセンス: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-  [![npm package](https://img.shields.io/npm/v/%40michengai%2Fdsh-archive-manager.svg?label=npm%20package)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![npm ダウンロード数](https://img.shields.io/npm/dt/%40michengai%2Fdsh-archive-manager.svg?label=npm%20downloads)](https://www.npmjs.com/package/@michengai/dsh-archive-manager)
-  [![DSH Web Plugin](https://img.shields.io/badge/DSH%20Web-Plugin-0f766e.svg)](https://github.com/MichengAI/dsh-archive-manager)
-  [![DSH 対応バージョン 0.2.3-alpha.3](https://img.shields.io/badge/DSH-up%20to%200.2.3--alpha.3-2563eb.svg)](#インストール)
+  ![DSH 0.3.x](https://img.shields.io/badge/DSH-0.3.x-2563eb.svg)
 </div>
 
-> DSH Archive Manager はコミュニティによって保守されている DeepSeek Harness（DSH）向けプラグインであり、DeepSeek AI 公式の製品ではありません。
+> DSH Clean Sessions はコミュニティによって保守されている DeepSeek Harness（DSH）向けプラグインであり、DeepSeek AI 公式の製品ではありません。
 
-本文書は **1.4.1** を対象としています。過去の変更履歴は [CHANGELOG.md](CHANGELOG.md) をご覧ください。
+本文書は **1.6.0** を対象としています。過去の変更履歴は [CHANGELOG.md](CHANGELOG.md) をご覧ください。
 
 ## 機能概要
 
@@ -65,8 +62,7 @@
 
 動作する DeepSeek Harness 環境が必要です。以下の例では `web` プロファイルを使用していますので、環境に合わせて読み替えてください。
 
-- **ホスト対応範囲**：DeepSeek Harness `0.2.x` シリーズ（`>=0.2.2-rc.1 <0.3.0-0`）。`0.2.2-rc.1`〜`0.2.2-rc.5`、`0.2.3-alpha.2`、`0.2.3-alpha.3` で検証済みです。
-- `0.2.2-rc.1` 未満の旧ホストはサポート対象外となり、`0.3.0` の破壊的変更はバージョンゲートで遮断されます。`0.2.0-rc.1`〜`0.2.1-rc.5` のホストをご利用の場合は `1.3.7` をご利用ください。`0.1.x` の場合はプラグイン `1.0.20` をインストールしてください。
+- **ホスト対応範囲**：DeepSeek Harness `0.3.x` シリーズ（`>=0.3.0-rc.1 <0.4.0-0`）。`0.3.0-rc.1` で検証済みです。
 - **リバースプロキシ対応**：パスプレフィックス付きリバースプロキシ（例：`/app/dsh/`）配下での運用に対応しています。
 
 ### エージェントに依頼してインストール（推奨）
@@ -74,7 +70,7 @@
 ターミナル操作が可能なエージェントに以下を送信してください：
 
 ```text
-公式 npm レジストリから最新の @michengai/dsh-archive-manager を DSH の web プロファイルにインストールし、有効化を確認してリロード手順を説明してください。
+Please install github:liuziddd/dsh-clean-sessions into my DSH web profile, verify activation, and explain how to reload.
 ```
 
 ### 手動インストールと更新
@@ -83,14 +79,14 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-dsh plugin --profile web add @michengai/dsh-archive-manager@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web add github:liuziddd/dsh-clean-sessions
 ```
 
 インストール後に DSH Web を再起動し、ブラウザをハードリロード（`Ctrl+Shift+R`）して「設定 → アーカイブされたセッション」を開いてください。更新時は同じコマンドを再実行します。
 
 ## プラグイン設定
 
-**サイドバー → プラグイン → `Archive Manager`** を開くと、以下の設定を変更できます：
+**サイドバー → プラグイン → `Clean Sessions`** を開くと、以下の設定を変更できます：
 
 - **入口の表示位置 (`entryLocation`)**
   - **両方表示 (`both`)**：左サイドバーと「設定 → アーカイブされたセッション」の両方に表示します。
@@ -143,47 +139,9 @@ dsh --profile web --dump-config
 
 ### Codex UI や他のアーカイブプラグインと併用できますか？
 
-はい。[Codex UI](https://github.com/MichengAI/dsh-codex-ui) と問題なく併用できます。他のアーカイブプラグインを同時に入れても、設定画面にはそれぞれ独立した項目として表示されます。
+はい。Codex UI と問題なく併用できます。他のアーカイブプラグインを同時に入れても、設定画面にはそれぞれ独立した項目として表示されます。
 
-その他の問題は、DSH とプラグインのバージョン・再現手順・エラー内容を添えて [Issue](https://github.com/MichengAI/dsh-archive-manager/issues) へご報告ください。
-
-## ソースコードからのインストール
-
-<details>
-<summary>未公開の変更をテスト・開発する場合に展開</summary>
-
-```powershell
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$OutputEncoding = [System.Text.Encoding]::UTF8
-
-git clone https://github.com/MichengAI/dsh-archive-manager.git
-Set-Location .\dsh-archive-manager
-pnpm install --frozen-lockfile
-pnpm build
-dsh plugin --profile web add .
-```
-
-インストール後は DSH Web を再起動し、ブラウザをハードリロードしてください。[src](src) 配下を変更した場合はコミット前に `pnpm build` を実行してください（検証コマンド：`pnpm typecheck`、`pnpm test`、`pnpm verify`）。
-
-</details>
-
-## DSH 製品エコシステム
-
-デスクトップ作業環境には [DSH Codex Desktop](https://github.com/MichengAI/dsh-codex-desktop/releases) をご利用ください。既存の [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 環境には、各プラグインの README に従って個別に追加できます：
-
-| プラグイン | 主な機能 |
-| --- | --- |
-| [Codex UI](https://github.com/MichengAI/dsh-codex-ui) | プロジェクトと会話の整理、タスク検索、メッセージナビゲーション |
-| [Agency Agents](https://github.com/MichengAI/dsh-agency-agents) | 各種専門家エージェントの選択と召喚 |
-| [Skills Manager](https://github.com/MichengAI/dsh-skills-manager) | ローカルスキルの検索、有効化、作成、インポート |
-| [Archive Manager](https://github.com/MichengAI/dsh-archive-manager) | アーカイブされた会話の検索、復元、物理クリーンアップ |
-| [IM Connect](https://github.com/MichengAI/dsh-im-connect) | 各種メッセージングアプリを介したタスクの送信と受信 |
-| [Automation](https://github.com/MichengAI/dsh-automation) | 定期タスクのスケジュール管理と実行結果の確認 |
-| [BTW](https://github.com/MichengAI/dsh-btw) | メインタスクを中断せずに横から質問できるサイドチャット |
-| [Simplify](https://github.com/MichengAI/dsh-simplify) | `/simplify` で Git の変更内容に基づきコードをリファクタリング |
-| [PUA](https://github.com/MichengAI/dsh-pua) | エージェントに失敗原因の調査と完了前検証を促す |
-| [Code Review](https://github.com/MichengAI/dsh-code-review) | `/review` で独立したコードレビューを依頼し、現在のチャットでレポートを受信 |
-| [Codex Pet](https://github.com/MichengAI/dsh-codex-pet) | デスクトップペットを通じて会話通知を確認し、ツールの承認や質問に応答 |
+その他の問題は、DSH とプラグインのバージョン・再現手順・エラー内容を添えて [Issue](https://github.com/liuziddd/dsh-clean-sessions/issues) へご報告ください。
 
 ## ライセンス
 
